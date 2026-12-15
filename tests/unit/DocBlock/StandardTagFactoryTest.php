@@ -37,6 +37,8 @@ use phpDocumentor\Reflection\DocBlock\Tags\Return_;
 use phpDocumentor\Reflection\DocBlock\Tags\See;
 use phpDocumentor\Reflection\DocBlock\Tags\Template;
 use phpDocumentor\Reflection\DocBlock\Tags\TemplateCovariant;
+use phpDocumentor\Reflection\DocBlock\Tags\TemplateExtends;
+use phpDocumentor\Reflection\DocBlock\Tags\TemplateImplements;
 use phpDocumentor\Reflection\DocBlock\Tags\Throws;
 use phpDocumentor\Reflection\DocBlock\Tags\Var_;
 use phpDocumentor\Reflection\Fqsen;
@@ -590,10 +592,8 @@ class StandardTagFactoryTest extends TestCase
             ['@template-covariant T', TemplateCovariant::class],
             ['@extends Foo<Bar>', Extends_::class],
             ['@implements Foo<Bar>', Implements_::class],
-
-            // TODO: add factories for this tags
-            // ['@template-extends Foo', TemplateExtends::class],
-            // ['@template-implements Foo', TemplateImplements::class],
+            ['@template-extends Foo<Bar>', TemplateExtends::class],
+            ['@template-implements Foo<Bar>', TemplateImplements::class],
         ];
     }
 }

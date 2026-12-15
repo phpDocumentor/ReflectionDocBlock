@@ -7,6 +7,7 @@ namespace phpDocumentor\Reflection\DocBlock\Tags\Factory;
 use phpDocumentor\Reflection\DocBlock\DescriptionFactory;
 use phpDocumentor\Reflection\DocBlock\Tag;
 use phpDocumentor\Reflection\DocBlock\Tags\Extends_;
+use phpDocumentor\Reflection\DocBlock\Tags\TemplateExtends;
 use phpDocumentor\Reflection\TypeResolver;
 use phpDocumentor\Reflection\Types\Context;
 use PHPStan\PhpDocParser\Ast\PhpDoc\ExtendsTagValueNode;
@@ -31,7 +32,8 @@ final class ExtendsFactory implements PHPStanFactory
 
     public function supports(PhpDocTagNode $node, Context $context): bool
     {
-        return $node->value instanceof ExtendsTagValueNode && $node->name === '@extends';
+        return $node->value instanceof ExtendsTagValueNode
+            && ($node->name === '@extends' || $node->name === '@template-extends');
     }
 
     public function create(PhpDocTagNode $node, Context $context): Tag
@@ -44,7 +46,9 @@ final class ExtendsFactory implements PHPStanFactory
             $description = $tagValue->description;
         }
 
-        return new Extends_(
+        $tagClass = $node->name === '@template-extends' ? TemplateExtends::class : Extends_::class;
+
+        return new $tagClass(
             $this->typeResolver->createType($tagValue->type, $context),
             $this->descriptionFactory->create($description, $context)
         );
