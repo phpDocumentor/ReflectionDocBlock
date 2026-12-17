@@ -148,7 +148,7 @@ final class Example implements Tag
         $filePath = $this->filePath;
         $isDefaultLine = $this->startingLine === 1 && $this->lineCount === 0;
         $startingLine = !$isDefaultLine ? (string) $this->startingLine : '';
-        $lineCount = !$isDefaultLine ? (string) $this->lineCount : '';
+        $lineCount = $this->lineCount > 0 ? (string) $this->lineCount : '';
         $content = (string) $this->content;
 
         return $filePath
