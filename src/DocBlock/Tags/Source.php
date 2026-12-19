@@ -60,7 +60,7 @@ final class Source extends BaseTag
         $description  = null;
 
         // Starting line / Number of lines / Description
-        if (preg_match('/^([1-9]\d*)\s*(?:((?1))\s+)?(.*)$/sux', $body, $matches)) {
+        if (preg_match('/^([1-9]\d*)\s*(?:((?1))(?:\s+|$))?(.*)$/sux', $body, $matches)) {
             $startingLine = (int) $matches[1];
             if (isset($matches[2]) && $matches[2] !== '') {
                 $lineCount = (int) $matches[2];
