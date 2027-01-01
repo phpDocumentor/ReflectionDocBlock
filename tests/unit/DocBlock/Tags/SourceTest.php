@@ -189,6 +189,24 @@ class SourceTest extends TestCase
 
     /**
      * @uses \phpDocumentor\Reflection\DocBlock\Tags\Source::<public>
+     * @uses \phpDocumentor\Reflection\DocBlock\Description
+     *
+     * @covers ::create
+     */
+    public function testFactoryReadsLineCountWithoutDescription(): void
+    {
+        $descriptionFactory = m::mock(DescriptionFactory::class);
+        $descriptionFactory->shouldReceive('create')->with('', null)->andReturn(new Description(''));
+
+        $fixture = Source::create('12 34', $descriptionFactory);
+
+        $this->assertSame(12, $fixture->getStartingLine());
+        $this->assertSame(34, $fixture->getLineCount());
+        $this->assertSame('12 34', (string) $fixture);
+    }
+
+    /**
+     * @uses \phpDocumentor\Reflection\DocBlock\Tags\Source::<public>
      * @uses \phpDocumentor\Reflection\TypeResolver
      * @uses \phpDocumentor\Reflection\DocBlock\DescriptionFactory
      *
