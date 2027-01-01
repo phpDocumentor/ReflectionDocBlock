@@ -69,6 +69,7 @@ class ExampleTest extends TestCase
      * @covers ::getFilePath
      * @covers ::getStartingLine
      * @covers ::getDescription
+     * @covers ::__toString
      */
     public function testAllowOmittingLineCount(): void
     {
@@ -77,6 +78,7 @@ class ExampleTest extends TestCase
         $this->assertEquals('example1.php', $tag->getFilePath());
         $this->assertEquals(10, $tag->getStartingLine());
         $this->assertEquals('some text', $tag->getDescription());
+        $this->assertSame('"example1.php" 10 some text', (string) $tag);
     }
 
     /**
